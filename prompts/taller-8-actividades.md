@@ -93,3 +93,41 @@ python -m pytest -v pasa todas las pruebas existentes, ruff check . no reporta e
 ```
 
 **Resultado:** se crearon las cinco tablas, app/db.py y specs/plan.md. Las 7 pruebas existentes pasan, Ruff no reporta errores y se verificaron las cinco sentencias CREATE TABLE.
+
+## API de actividades
+
+**Objetivo:** implementar una API REST para crear, consultar, actualizar y eliminar actividades con sus preguntas.
+
+**Herramienta y modelo:** Copilot SDK en VS Code.
+
+**Prompt:**
+```text
+## Rol
+Actua como desarrollador backend con experiencia en FastAPI y SQLModel.
+
+## Objetivo
+Implementa la API REST de actividades en la aplicacion existente.
+
+## Contexto
+Lee AGENTS.md, los modelos de app/modelos/__init__.py, app/db.py y app/main.py.
+Usa las tablas Actividad y Pregunta existentes y la dependencia obtener_sesion().
+
+## Restricciones
+- Separa los esquemas Pydantic en app/esquemas.py, la logica CRUD en
+  app/servicios/actividades.py y las rutas HTTP en app/rutas/actividades.py.
+- Implementa GET /api/actividades, GET /api/actividades/{actividad_id},
+  POST /api/actividades, PUT /api/actividades/{actividad_id} y
+  DELETE /api/actividades/{actividad_id}.
+- Cada actividad debe tener titulo no vacio, orden mayor que cero y al menos
+  cinco preguntas. Cada pregunta debe tener 3 o 4 opciones y la respuesta
+  correcta debe coincidir con una de ellas.
+- Devuelve 404 si no existe la actividad solicitada; POST responde 201 y DELETE
+  responde 204.
+- Registra el router en app/main.py.
+- No modifiques las pruebas de aceptacion ni agregues dependencias.
+
+## Criterio de exito
+Las pruebas de aceptacion pasan y ruff check . no reporta errores.
+```
+
+**Resultado:** se implementaron los esquemas, las operaciones CRUD y las cinco rutas. Las 19 pruebas pasan y Ruff no reporta errores. En Swagger, POST creó la actividad de prueba “Sumas de práctica” con cinco preguntas; GET /api/actividades respondió 200 y devolvió la actividad y sus preguntas.

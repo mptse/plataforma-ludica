@@ -48,3 +48,5 @@ Roles: docente y niño;el niño entra con codigo de clase y avatar ,sin correo.
 ## Lecciones aprendidas
 
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
+- Antes de pedir aprobación de contenido, mostrar la propuesta completa en el mensaje para que pueda revisarse.
+- Antes de crear contenido inicial, contrastar las preguntas con la tabla aprobada del documento de evidencias.

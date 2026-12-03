@@ -131,3 +131,13 @@ Las pruebas de aceptacion pasan y ruff check . no reporta errores.
 ```
 
 **Resultado:** se implementaron los esquemas, las operaciones CRUD y las cinco rutas. Las 19 pruebas pasan y Ruff no reporta errores. En Swagger, POST creó la actividad de prueba “Sumas de práctica” con cinco preguntas; GET /api/actividades respondió 200 y devolvió la actividad y sus preguntas.
+
+## Contenido inicial del curso
+
+**Objetivo:** crear `app/datos_iniciales.py` con la clase, los niños y las actividades iniciales del curso, y cargar los datos al iniciar la aplicación solo cuando no exista una clase.
+
+**Prueba de aceptación:** se copió `tests/aceptacion/test_datos_iniciales.py` del paquete del taller sin modificarlo.
+
+**Contenido aprobado:** “Sumas y restas del día a día”, “Multiplicaciones y repartos” y “Compras y problemas del salón”, con las 15 preguntas revisadas en la tabla del documento de evidencias. Las preguntas 1 y 2 se conservan duplicadas, tal como aparecen en la tabla aprobada.
+
+**Resultado:** se agregó la carga idempotente con una clase, tres niños ficticios, tres actividades y sus preguntas. El ciclo de vida de FastAPI ejecuta la carga después de crear las tablas.

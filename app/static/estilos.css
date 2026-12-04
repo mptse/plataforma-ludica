@@ -118,3 +118,12 @@ h1 {
 
 .avatar-opcion:has(input:checked) { background: #e8e0ff; }
 .avatar-opcion img { width: 56px; height: 56px; }
+
+.avatar-perfil { width: 76px; height: 76px; margin: 16px auto; }
+.lista-actividades { display: grid; gap: 18px; margin-top: 24px; }
+.actividad h2 { margin-top: 0; color: var(--morado); }
+.opciones-pregunta { display: grid; gap: 10px; margin-top: 18px; }
+.opciones-pregunta .boton { width: 100%; }
+.opciones-pregunta .boton:disabled { cursor: default; opacity: 0.7; }
+.resultado-juego { min-height: 1.5em; font-weight: 700; }
+.juego [hidden] { display: none; }

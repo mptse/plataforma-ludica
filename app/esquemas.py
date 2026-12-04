@@ -1,5 +1,6 @@
 """Esquemas de entrada y salida de la API."""
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -58,3 +59,48 @@ class NinoRespuesta(BaseModel):
     id: int
     alias: str
     avatar: AvatarNino
+
+
+class PreguntaJuegoRespuesta(BaseModel):
+    id: int
+    enunciado: str
+    opciones: list[str]
+
+
+class ActividadJuegoRespuesta(BaseModel):
+    id: int
+    titulo: str
+    descripcion: str | None
+    preguntas: list[PreguntaJuegoRespuesta]
+
+
+class RespuestaPreguntaEntrada(BaseModel):
+    pregunta_id: int = Field(gt=0)
+    respuesta: str = Field(min_length=1)
+
+
+class RetroalimentacionRespuesta(BaseModel):
+    correcta: bool
+    respuesta_correcta: str
+
+
+class IntentoEntrada(BaseModel):
+    actividad_id: int = Field(gt=0)
+    aciertos: int = Field(ge=0)
+    total: int = Field(ge=1)
+    duracion_segundos: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def validar_aciertos(self) -> "IntentoEntrada":
+        if self.aciertos > self.total:
+            raise ValueError("Los aciertos no pueden superar el total de preguntas.")
+        return self
+
+
+class IntentoRespuesta(BaseModel):
+    id: int
+    actividad_id: int
+    aciertos: int
+    total: int
+    porcentaje: float
+    fecha: datetime

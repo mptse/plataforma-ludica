@@ -3,13 +3,16 @@
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Form, Request
+from fastapi import APIRouter, Form, HTTPException, Request, status
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
+from sqlmodel import Session
 
 from app import proyecto
 from app.esquemas import AvatarNino
-from app.rutas.dependencias import SesionDep
+from app.modelos import Nino
+from app.rutas.dependencias import SesionDep, nino_actual
+from app.servicios.actividades import listar_actividades, obtener_actividad
 from app.servicios.ninos import ingresar_nino, listar_ninos_de_clase
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
@@ -117,3 +120,52 @@ def enviar_seleccion_nino(
 
     request.session["nino_id"] = nino.id
     return RedirectResponse(url="/juego", status_code=303)
+
+
+def _nino_actual_o_redireccion(
+    request: Request, sesion: Session
+) -> Nino | RedirectResponse:
+    try:
+        return nino_actual(request, sesion)
+    except HTTPException as error:
+        if error.status_code != status.HTTP_401_UNAUTHORIZED:
+            raise
+        return RedirectResponse(url="/entrar", status_code=303)
+
+
+@router.get("/juego", response_class=HTMLResponse)
+def pagina_juego(request: Request, sesion: SesionDep):
+    nino = _nino_actual_o_redireccion(request, sesion)
+    if isinstance(nino, RedirectResponse):
+        return nino
+
+    return plantillas.TemplateResponse(
+        request,
+        "juego.html",
+        {"actividades": listar_actividades(sesion), "nino": nino},
+    )
+
+
+@router.get("/juego/{actividad_id}", response_class=HTMLResponse)
+def pagina_actividad(request: Request, actividad_id: int, sesion: SesionDep):
+    nino = _nino_actual_o_redireccion(request, sesion)
+    if isinstance(nino, RedirectResponse):
+        return nino
+
+    actividad = obtener_actividad(sesion, actividad_id)
+    if actividad is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="La actividad no existe.",
+        )
+    return plantillas.TemplateResponse(
+        request,
+        "jugar.html",
+        {"actividad": actividad, "nino": nino},
+    )
+
+
+@router.post("/salir")
+def salir_de_la_plataforma(request: Request):
+    request.session.clear()
+    return RedirectResponse(url="/entrar", status_code=303)

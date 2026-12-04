@@ -136,8 +136,38 @@ Las pruebas de aceptacion pasan y ruff check . no reporta errores.
 
 **Objetivo:** crear `app/datos_iniciales.py` con la clase, los niños y las actividades iniciales del curso, y cargar los datos al iniciar la aplicación solo cuando no exista una clase.
 
+**Herramienta y modelo:** Copilot SDK en VS Code; el nombre específico del modelo no quedó registrado.
+
+**Prompt:**
+```text
+## Rol
+Actúa como desarrollador backend y diseñador de contenidos educativos para niños de primaria.
+
+## Objetivo
+Crear en app/datos_iniciales.py la función cargar_datos_iniciales(sesion), que carga el contenido inicial del curso Matemáticas, y llamarla en el ciclo de vida de app/main.py después de crear_tablas().
+
+## Contexto
+Lee AGENTS.md, specs/encargo.md, specs/respuestas-cliente.md, app/modelos/__init__.py, app/main.py y tests/aceptacion/test_datos_iniciales.py. Contrasta las preguntas con la tabla aprobada del documento de evidencias.
+
+## Restricciones
+- Carga una clase con un código de 6 caracteres, 3 niños ficticios con alias de animales y avatares de la lista de specs/respuestas-cliente.md, y 3 actividades de 5 preguntas cada una, con su descripción.
+- Las preguntas cubren las cuatro operaciones básicas y problemas cotidianos del curso; usan 3 o 4 opciones y una sola respuesta correcta.
+- Conserva el contenido de la tabla aprobada del documento de evidencias, incluso si hay preguntas repetidas.
+- Solo carga los datos si la base de datos no tiene ninguna clase, para que al ejecutarla dos veces no se duplique nada.
+- No modifiques ningún archivo de la carpeta tests.
+
+## Formato de salida
+Antes de escribir código, muestra los títulos de las 3 actividades y sus 15 preguntas con sus opciones y la respuesta correcta, y espera mi aprobación.
+
+## Ejemplo
+Actividad 1: «Sumas y restas del día a día». Pregunta: «Sara tenía 12 canicas y ganó 5. ¿Cuántas tiene ahora?». Opciones: 15, 17, 19. Respuesta correcta: 17.
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/test_datos_iniciales.py, y ruff check . no reporta errores.
+```
+
 **Prueba de aceptación:** se copió `tests/aceptacion/test_datos_iniciales.py` del paquete del taller sin modificarlo.
 
 **Contenido aprobado:** “Sumas y restas del día a día”, “Multiplicaciones y repartos” y “Compras y problemas del salón”, con las 15 preguntas revisadas en la tabla del documento de evidencias. Las preguntas 1 y 2 se conservan duplicadas, tal como aparecen en la tabla aprobada.
 
-**Resultado:** se agregó la carga idempotente con una clase, tres niños ficticios, tres actividades y sus preguntas. El ciclo de vida de FastAPI ejecuta la carga después de crear las tablas.
+**Resultado:** se agregó la carga idempotente con una clase, tres niños ficticios, tres actividades y sus preguntas. En la revisión se corrigieron 0 preguntas: las 15 coincidían con la tabla aprobada; se conservó la repetición de las preguntas 1 y 2. El ciclo de vida de FastAPI ejecuta la carga después de crear las tablas.

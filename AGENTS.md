@@ -49,5 +49,6 @@ Roles: docente y niño;el niño entra con codigo de clase y avatar ,sin correo.
 
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
 - Antes de pedir aprobación de contenido, mostrar la propuesta completa en el mensaje para que pueda revisarse.
+- Antes de pedir aprobación de un plan, confirmar que se guardó la evidencia requerida del plan; no sustituirla por resultados de pruebas.
 - Antes de crear contenido inicial, contrastar las preguntas con la tabla aprobada del documento de evidencias.
 - Antes de avanzar, confirmar el paso y la evidencia pendientes en la guía; no adelantar actividades posteriores ni repetir evidencias ya completadas.

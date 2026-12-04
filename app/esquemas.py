@@ -1,6 +1,10 @@
 """Esquemas de entrada y salida de la API."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator, model_validator
+
+AvatarNino = Literal["colibri", "tortuga", "delfin", "jaguar", "buho", "rana"]
 
 
 class PreguntaEntrada(BaseModel):
@@ -42,3 +46,15 @@ class ActividadRespuesta(BaseModel):
     descripcion: str | None
     orden: int
     preguntas: list[PreguntaRespuesta]
+
+
+class NinoEntrada(BaseModel):
+    codigo: str = Field(min_length=6, max_length=6)
+    nino_id: int = Field(gt=0)
+    avatar: AvatarNino
+
+
+class NinoRespuesta(BaseModel):
+    id: int
+    alias: str
+    avatar: AvatarNino

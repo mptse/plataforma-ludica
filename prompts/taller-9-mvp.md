@@ -33,4 +33,5 @@ Ejemplo adaptado a los datos iniciales del proyecto: clase `MAT001`, alias `Coli
 - Pruebas iniciales antes de implementar: 7 fallidas, 2 aprobadas y 1 error; evidencia capturada.
 - Validación final: `python -m pytest -v` resultó en 31 pruebas aprobadas; `ruff check .` no reportó errores.
 - Evidencia del plan: Evidencia 2, parte 2 de 4, capturada.
+- CI del PR detectó una incompatibilidad entre FastAPI y `opentelemetry-api` 1.46.0; se limita esta dependencia a una versión compatible mientras se valida nuevamente el flujo.
 

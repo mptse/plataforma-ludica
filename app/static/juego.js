@@ -5,6 +5,7 @@ const estadoJuego = document.getElementById("estado-juego");
 const enunciadoPregunta = document.getElementById("enunciado-pregunta");
 const opcionesPregunta = document.getElementById("opciones-pregunta");
 const resultadoJuego = document.getElementById("resultado-juego");
+const progresoRacha = document.getElementById("progreso-racha");
 const botonSiguiente = document.getElementById("siguiente-pregunta");
 const actividadId = Number(pantallaJuego.dataset.actividadId);
 const inicioJuego = performance.now();
@@ -93,10 +94,14 @@ async function terminarActividad() {
       }),
     });
     const intento = await leerRespuesta(respuesta);
+    const progresoRespuesta = await fetch("/api/progreso");
+    const progreso = await leerRespuesta(progresoRespuesta);
     estadoJuego.textContent = "¡Actividad completada!";
     enunciadoPregunta.textContent = `Obtuviste ${intento.aciertos} de ${intento.total} aciertos.`;
     opcionesPregunta.replaceChildren();
     resultadoJuego.textContent = `Porcentaje de aciertos: ${intento.porcentaje}%.`;
+    progresoRacha.textContent =
+      `Racha actual: ${progreso.racha_actual} días · Racha más larga: ${progreso.racha_mas_larga} días · Puntos: ${progreso.puntos}`;
     botonSiguiente.hidden = true;
   } catch (error) {
     mostrarError(`No se pudo guardar el intento. ${error.message}`);

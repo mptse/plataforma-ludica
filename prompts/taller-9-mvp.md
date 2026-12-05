@@ -66,3 +66,32 @@ Ejemplo adaptado a la carga inicial: en la pregunta «Sara tenía 12 canicas y g
 - Se comprobó que `/static/juego.js` responde 200 y que `/juego` redirige a `/entrar` sin sesión.
 - La aprendiz verificó manualmente el flujo del juego en el navegador y guardó las capturas de la actividad, la retroalimentación y el resultado final.
 
+## Actividad 3: Racha diaria
+
+### Prompt adaptado
+
+Actúa como desarrollador backend con experiencia en FastAPI, SQLModel y reglas de juegos educativos. Implementa la mecánica Racha diaria descrita en `specs/contrato-mecanica.md`.
+
+Lee `AGENTS.md`, `specs/respuestas-cliente.md`, `specs/contrato-mecanica.md`, `app/modelos/__init__.py`, `app/datos_iniciales.py`, `app/servicios/fechas.py`, `app/servicios/juego.py`, `app/rutas/juego.py`, `app/rutas/paginas.py`, `app/templates/juego.html`, `app/templates/jugar.html`, `app/static/juego.js`, `tests/aceptacion/conftest.py` y `tests/aceptacion/test_mecanica_racha.py`. La prueba es el contrato y no se modifica.
+
+Requisitos:
+
+- Crear `app/servicios/mecanica.py` con `puntos_del_dia`, `estado_racha`, `al_registrar_intento` y `progreso`.
+- Los puntos son 10 para el primer día, aumentan 5 por día de racha hasta un máximo de 35.
+- Contar días distintos con intentos según `fecha.date()` y reiniciar la racha al pasar un día sin jugar.
+- Agregar `hoy_colombia()` en `app/servicios/fechas.py`.
+- `GET /api/progreso` responde el estado de racha para el niño de la sesión o 401 sin sesión.
+- `POST /api/intentos` llama a `al_registrar_intento` después de guardar el intento.
+- Mostrar la racha actual, la racha más larga y los puntos en `/juego` y al terminar una actividad.
+- No modificar contratos, pruebas ni `requirements.txt`.
+
+Ejemplo adaptado al contrato: jugar el lunes, martes y miércoles produce `{"racha_actual": 3, "racha_mas_larga": 3, "puntos": 45}`.
+
+### Resultado
+
+- Se confirmó que el contrato y la prueba inicial estaban ausentes de implementación: la prueba de Racha quedó roja por `ModuleNotFoundError: No module named 'app.servicios.mecanica'`.
+- Se implementó `hoy_colombia()` y el servicio de mecánica con cálculo de puntos, racha actual, racha más larga y progreso diario.
+- Se añadió `GET /api/progreso`, la integración con el registro de intentos y la información de racha en las páginas del juego.
+- La prueba específica pasó con 14 casos aprobados.
+- La suite completa pasó con 60 pruebas aprobadas y `ruff check .` no reportó errores.
+

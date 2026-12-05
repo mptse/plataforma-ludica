@@ -126,4 +126,6 @@ h1 {
 .opciones-pregunta .boton { width: 100%; }
 .opciones-pregunta .boton:disabled { cursor: default; opacity: 0.7; }
 .resultado-juego { min-height: 1.5em; font-weight: 700; }
+.progreso-racha { display: grid; gap: 6px; margin: 16px 0 24px; }
+.progreso-racha p { margin: 0; }
 .juego [hidden] { display: none; }

@@ -13,6 +13,7 @@ from app.esquemas import AvatarNino
 from app.modelos import Nino
 from app.rutas.dependencias import SesionDep, nino_actual
 from app.servicios.actividades import listar_actividades, obtener_actividad
+from app.servicios.mecanica import progreso
 from app.servicios.ninos import ingresar_nino, listar_ninos_de_clase
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
@@ -139,10 +140,17 @@ def pagina_juego(request: Request, sesion: SesionDep):
     if isinstance(nino, RedirectResponse):
         return nino
 
+    if nino.id is None:
+        raise RuntimeError("El niño no tiene un identificador.")
+
     return plantillas.TemplateResponse(
         request,
         "juego.html",
-        {"actividades": listar_actividades(sesion), "nino": nino},
+        {
+            "actividades": listar_actividades(sesion),
+            "nino": nino,
+            "progreso": progreso(sesion, nino.id),
+        },
     )
 
 

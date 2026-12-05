@@ -18,6 +18,7 @@ from app.servicios.juego import (
     registrar_intento,
     revisar_respuesta,
 )
+from app.servicios.mecanica import al_registrar_intento, progreso
 
 router = APIRouter()
 
@@ -83,4 +84,19 @@ def crear_intento(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="La actividad no existe.",
         )
+    al_registrar_intento(sesion, nino.id)
     return intento
+
+
+@router.get(
+    "/api/progreso",
+    response_model=dict[str, int],
+    tags=["Juego"],
+)
+def obtener_progreso(
+    sesion: SesionDep,
+    nino: Annotated[Nino, Depends(nino_actual)],
+):
+    if nino.id is None:
+        raise RuntimeError("El niño no tiene un identificador.")
+    return progreso(sesion, nino.id)

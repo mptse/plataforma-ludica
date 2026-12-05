@@ -128,4 +128,12 @@ h1 {
 .resultado-juego { min-height: 1.5em; font-weight: 700; }
 .progreso-racha { display: grid; gap: 6px; margin: 16px 0 24px; }
 .progreso-racha p { margin: 0; }
+.reporte { max-width: 1000px; }
+.filtro-reporte { max-width: 420px; margin: 0 auto 24px; }
+.tabla-reporte-contenedor { overflow-x: auto; }
+.tabla-reporte { width: 100%; border-collapse: collapse; background: #fff; }
+.tabla-reporte th,
+.tabla-reporte td { padding: 10px 12px; border-bottom: 1px solid #d8d1e5; text-align: left; }
+.tabla-reporte thead { color: #fff; background: var(--morado); }
+.avatar-reporte { width: 40px; height: 40px; vertical-align: middle; }
 .juego [hidden] { display: none; }

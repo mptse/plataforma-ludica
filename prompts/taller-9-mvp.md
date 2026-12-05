@@ -107,3 +107,14 @@ Ejemplo adaptado al contrato: jugar el lunes, martes y miércoles produce `{"rac
 - Las pruebas específicas del docente y actividades pasaron con 24 casos aprobados.
 - La suite completa pasó con 72 pruebas aprobadas y `ruff check .` no reportó errores.
 
+## Actividad 5: Reporte de progreso
+
+### Resultado
+
+- La prueba de aceptación inicial se ejecutó antes de implementar: los cinco casos fallaron porque las rutas del reporte todavía no existían; evidencia capturada.
+- Se creó `app/servicios/reporte.py` para contar intentos, actividades distintas y tiempo total por niño, incluyendo niños sin intentos y filtro por alias sin distinción de mayúsculas.
+- Se añadieron `GET /api/reporte`, la página `/docente/reporte` y la salida con redirección al ingreso.
+- Se creó la tabla del reporte con avatar, alias, intentos, actividades completadas y minutos de juego con un decimal.
+- La prueba específica pasó con 5 casos aprobados; la suite completa pasó con 77 pruebas aprobadas y `ruff check .` no reportó errores.
+- Se verificó manualmente el reporte con 3 intentos en 2 actividades: API 200, 150 segundos y presentación de 2.5 minutos. La salida redirige con 303 al ingreso.
+

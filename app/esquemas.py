@@ -104,3 +104,12 @@ class IntentoRespuesta(BaseModel):
     total: int
     porcentaje: float
     fecha: datetime
+
+
+class DocenteIngresoEntrada(BaseModel):
+    usuario: str = Field(min_length=1)
+    contrasena: str = Field(min_length=1)
+
+
+class DocenteRespuesta(BaseModel):
+    usuario: str

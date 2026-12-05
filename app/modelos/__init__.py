@@ -42,3 +42,9 @@ class Intento(SQLModel, table=True):
     total: int
     duracion_segundos: int
     fecha: datetime = Field(sa_column=Column(DateTime, nullable=False))
+
+
+class Docente(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True, index=True)
+    hash_contrasena: str

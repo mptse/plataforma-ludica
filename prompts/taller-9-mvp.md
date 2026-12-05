@@ -95,3 +95,15 @@ Ejemplo adaptado al contrato: jugar el lunes, martes y miércoles produce `{"rac
 - La prueba específica pasó con 14 casos aprobados.
 - La suite completa pasó con 60 pruebas aprobadas y `ruff check .` no reportó errores.
 
+## Actividad 4: Acceso del docente
+
+### Resultado
+
+- La prueba inicial quedó roja por la ausencia del modelo `Docente`.
+- Se añadió el modelo y los servicios de seguridad y autenticación del docente.
+- Se protegieron crear, actualizar y eliminar actividades; listar y obtener siguen públicos.
+- Se añadió `POST /api/docente/ingreso`, `POST /api/docente/salida` y la página `/docente/ingreso`.
+- La contraseña inicial se crea mediante `DOCENTE_CONTRASENA` y se guarda únicamente como hash PBKDF2-SHA256.
+- Las pruebas específicas del docente y actividades pasaron con 24 casos aprobados.
+- La suite completa pasó con 72 pruebas aprobadas y `ruff check .` no reportó errores.
+

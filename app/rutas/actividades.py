@@ -7,6 +7,7 @@ from sqlmodel import Session
 
 from app.db import obtener_sesion
 from app.esquemas import ActividadEntrada, ActividadRespuesta
+from app.rutas.dependencias import docente_actual
 from app.servicios import actividades as servicio_actividades
 
 router = APIRouter(prefix="/api/actividades", tags=["Actividades"])
@@ -19,7 +20,12 @@ def listar_actividades(
     return servicio_actividades.listar_actividades(sesion)
 
 
-@router.post("", response_model=ActividadRespuesta, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    response_model=ActividadRespuesta,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(docente_actual)],
+)
 def crear_actividad(
     datos: ActividadEntrada,
     sesion: Annotated[Session, Depends(obtener_sesion)],
@@ -41,7 +47,11 @@ def obtener_actividad(
     return actividad
 
 
-@router.put("/{actividad_id}", response_model=ActividadRespuesta)
+@router.put(
+    "/{actividad_id}",
+    response_model=ActividadRespuesta,
+    dependencies=[Depends(docente_actual)],
+)
 def actualizar_actividad(
     actividad_id: int,
     datos: ActividadEntrada,
@@ -56,7 +66,11 @@ def actualizar_actividad(
     return actividad
 
 
-@router.delete("/{actividad_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{actividad_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(docente_actual)],
+)
 def eliminar_actividad(
     actividad_id: int,
     sesion: Annotated[Session, Depends(obtener_sesion)],

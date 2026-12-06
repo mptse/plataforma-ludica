@@ -16,6 +16,12 @@ def test_inicio_muestra_los_datos_del_proyecto():
     assert proyecto.MECANICA in respuesta.text
 
 
+def test_inicio_muestra_enlaces_de_ingreso():
+    respuesta = cliente.get("/")
+    assert 'href="/entrar">Ingresar como niño</a>' in respuesta.text
+    assert 'href="/docente/ingreso">Acceso docente</a>' in respuesta.text
+
+
 def test_salud_responde_ok():
     respuesta = cliente.get("/salud")
     assert respuesta.status_code == 200
